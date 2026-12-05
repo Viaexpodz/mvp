@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViaExpo DZ - Plateforme B2B & IA pour l'Exportation Algérienne (MVP)</title>
+    <style>
+        :root { --primary: #0f5132; --secondary: #198754; --accent: #d63384; --bg: #f8f9fa; --dark: #212529; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--bg); color: var(--dark); line-height: 1.6; }
+        header { background: linear-gradient(135deg, var(--primary), #083320); color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .badge { background: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); }
+        h2 { color: var(--primary); margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .product-card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; transition: 0.3s; }
+        .product-card:hover { border-color: var(--secondary); transform: translateY(-3px); }
+        .btn { background: var(--secondary); color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.95rem; }
+        .btn:hover { background: var(--primary); }
+        .btn-outline { background: transparent; border: 1px solid white; color: white; }
+        input, select { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .result-box { background: #e8f5e9; border-left: 5px solid var(--primary); padding: 1rem; border-radius: 6px; margin-top: 1rem; display: none; }
+        .ai-alert { background: #fff3cd; border-left: 5px solid #ffc107; padding: 1rem; border-radius: 6px; margin-top: 1rem; font-size: 0.9rem; }
+        #loginModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%; }
+        .status-logged { background: #d1e7dd; color: #0f5132; padding: 5px 12px; border-radius: 5px; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1 style="margin:0; font-size:1.6rem;">ViaExpo DZ <span class="badge">MVP v1.0 - Label Startup</span></h1>
+        <small>L'Intelligence Artificielle et la Finance au Service de l'Exportation Algérienne</small>
+    </div>
+    <div>
+        <span id="userStatus" class="status-logged">Connecté : Comité Startup.dz (Mode Démo)</span>
+        <button id="loginBtn" class="btn btn-outline" onclick="openModal()">Accès Démo (Comité / Exportateur)</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>1. Moteur d'IA Prédictif : Analyse des Marchés Cibles</h2>
+        <p>Sélectionnez une filière algérienne pour simuler l'analyse de la demande internationale (Base ZLECAF & Europe) :</p>
+        <div class="grid">
+            <div>
+                <label>Filière d'exportation :</label>
+                <select id="aiSector" onchange="updateAI()">
+                    <option value="dattes">Agroalimentaire : Dattes Deglet Nour (Biskra / El Oued)</option>
+                    <option value="huile">Agroalimentaire : Huile d'Olive Vierge Extra (Kabylie)</option>
+                    <option value="ciment">Industrie : Clinker & Matériaux de Construction</option>
+                    <option value="emballage">Industrie : Emballages Plastiques & Cartons</option>
+                </select>
+            </div>
+            <div class="ai-alert" id="aiOutput">
+                <strong>Recommandation IA :</strong> Forte demande détectée au Sénégal, Côte d'Ivoire (ZLECAF) et France. Marge nette moyenne estimée : <strong>+28%</strong>. Tarif douanier préférentiel applicable (0% sous certificat ZLECAF).
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. Simulateur Financier & Calculateur Logistique Instantané</h2>
+        <p>Outil d'aide à la décision comptable pour évaluer la rentabilité nette d'une opération d'exportation :</p>
+        <div class="grid">
+            <div>
+                <label>Destination :</label>
+                <select id="dest">
+                    <option value="1200">Dakar, Sénégal (Port / ZLECAF - 1 200 USD/Conteneur)</option>
+                    <option value="1800">Abidjan, Côte d'Ivoire (ZLECAF - 1 800 USD/Conteneur)</option>
+                    <option value="950">Marseille, France (Fret Maritime - 950 USD/Conteneur)</option>
+                    <option value="1500">Nouakchott, Mauritanie (Voie Terrestre Tindouf - 1 500 USD)</option>
+                </select>
+                <label>Coût de revient unitaire (en DZD) :</label>
+                <input type="number" id="costDzd" value="250" min="1">
+            </div>
+            <div>
+                <label>Quantité à exporter (Unités / Kg) :</label>
+                <input type="number" id="qty" value="10000" min="100">
+                <label>Prix de vente FOB proposé (en USD) :</label>
+                <input type="number" id="priceUsd" value="3.2" step="0.1" min="0.1">
+            </div>
+        </div>
+        <button class="btn" onclick="calculateExport()">Calculer la Rentabilité & Marge Nette</button>
+
+        <div class="result-box" id="calcResult"></div>
+    </div>
+
+    <div class="card">
+        <h2>3. Catalogue B2B Certifié & Smart Contracts</h2>
+        <div class="grid">
+            <div class="product-card">
+                <span class="badge" style="background:#0f5132;">Certifié ISO / HACCP</span>
+                <h3>Dattes Deglet Nour (Conditionnées)</h3>
+                <p><strong>Producteur :</strong> Sud Agro Export (Tolga)</p>
+                <p><strong>Capacité :</strong> 50 Tonnes / mois</p>
+                <p><strong>Prix indicatif :</strong> 2.80 USD / Kg (FOB Alger)</p>
+                <button class="btn" onclick="requestContract('Dattes Deglet Nour')">Générer Brouillon Smart Contract</button>
+            </div>
+            <div class="product-card">
+                <span class="badge" style="background:#0f5132;">Normes CE / ZLECAF</span>
+                <h3>Ciment Gris Portland CEM II</h3>
+                <p><strong>Producteur :</strong> Cimenterie Industrielle DZ</p>
+                <p><strong>Capacité :</strong> 5 000 Tonnes / mois</p>
+                <p><strong>Prix indicatif :</strong> 68 USD / Tonne (FOB Oran)</p>
+                <button class="btn" onclick="requestContract('Ciment Gris CEM II')">Générer Brouillon Smart Contract</button>
+            </div>
+            <div class="product-card">
+                <span class="badge" style="background:#0f5132;">Bio Certifié</span>
+                <h3>Huile d'Olive Extra Vierge</h3>
+                <p><strong>Producteur :</strong> Huilerie des Olivers (Béjaïa)</p>
+                <p><strong>Capacité :</strong> 20 000 Litres / mois</p>
+                <p><strong>Prix indicatif :</strong> 6.50 USD / Litre (FOB Béjaïa)</p>
+                <button class="btn" onclick="requestContract('Huile d'Olive Extra Vierge')">Générer Brouillon Smart Contract</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="loginModal">
+    <div class="modal-content">
+        <h3>Connexion Espace Démo</h3>
+        <p style="font-size:0.85rem; color:#666;">Identifiants pré-remplis pour le Comité National Startup.dz :</p>
+        <label>Email :</label>
+        <input type="text" id="demoEmail" value="comite@startup.dz">
+        <label>Mot de passe :</label>
+        <input type="password" id="demoPass" value="viaexpo2026">
+        <button class="btn" style="width:100%;" onclick="doLogin()">Se connecter</button>
+    </div>
+</div>
+
+<script>
+    function openModal() { document.getElementById('loginModal').style.display = 'flex'; }
+    function doLogin() {
+        document.getElementById('loginModal').style.display = 'none';
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('userStatus').style.display = 'inline-block';
+        alert("Bienvenue sur l'environnement de test ViaExpo DZ ! Vous avez accès à toutes les fonctionnalités de simulation.");
+    }
+
+    function updateAI() {
+        const s = document.getElementById('aiSector').value;
+        const out = document.getElementById('aiOutput');
+        const data = {
+            dattes: "<strong>Recommandation IA :</strong> Forte demande détectée au Sénégal, Côte d'Ivoire (ZLECAF) et France. Marge nette moyenne estimée : <strong>+28%</strong>. Tarif douanier préférentiel applicable (0% sous certificat ZLECAF).",
+            huile: "<strong>Recommandation IA :</strong> Forte croissance en Amérique du Nord et Pays du Golfe. Prix moyen constaté : 7.20 USD/L. Marge nette estimée : <strong>+34%</strong>.",
+            ciment: "<strong>Recommandation IA :</strong> Déficit structurel en Afrique de l'Ouest (Mauritanie, Ghana, Guinée). Volume optimal : Vrac ou Big Bags. Marge nette estimée : <strong>+19%</strong>.",
+            emballage: "<strong>Recommandation IA :</strong> Forte demande des industries agroalimentaires en Tunisie et Mauritanie. Délai de livraison moyen : 4 jours. Marge nette estimée : <strong>+24%</strong>."
+        };
+        out.innerHTML = data[s];
+    }
+
+    function calculateExport() {
+        const fretUsd = parseFloat(document.getElementById('dest').value);
+        const costDzd = parseFloat(document.getElementById('costDzd').value);
+        const qty = parseFloat(document.getElementById('qty').value);
+        const priceUsd = parseFloat(document.getElementById('priceUsd').value);
+        const tauxChange = 135;
+
+        const totalRevUsd = qty * priceUsd;
+        const totalCostUsd = (qty * costDzd) / tauxChange;
+        const fraisBancairesAssurance = totalRevUsd * 0.025;
+        const netProfitUsd = totalRevUsd - totalCostUsd - fretUsd - fraisBancairesAssurance;
+        const marginPercent = ((netProfitUsd / totalRevUsd) * 100).toFixed(2);
+
+        const resBox = document.getElementById('calcResult');
+        resBox.style.display = 'block';
+        resBox.innerHTML = `
+            <h4 style="margin:0 0 10px 0; color:#0f5132;">Résultat de l'Analyse Financière (Taux: 1 USD = ${tauxChange} DZD) :</h4>
+            <ul style="margin:0; padding-left:20px;">
+                <li><strong>Chiffre d'Affaires Brut (FOB) :</strong> ${totalRevUsd.toLocaleString()} USD</li>
+                <li><strong>Coût de Production Converti :</strong> ${totalCostUsd.toFixed(2)} USD</li>
+                <li><strong>Fret Logistique + Assurance/Banque (2.5%) :</strong> ${(fretUsd + fraisBancairesAssurance).toFixed(2)} USD</li>
+                <li><strong>Marge Nette Estimée :</strong> <span style="font-size:1.1rem; color:#0f5132; font-weight:bold;">${netProfitUsd.toFixed(2)} USD (${marginPercent}%)</span></li>
+            </ul>
+        `;
+    }
+
+    function requestContract(product) {
+        alert("Simulation Smart Contract : Un contrat sécurisé avec clause de paiement par Lettre de Crédit (L/C) irrévocable a été généré pour : " + product + ". Score de solvabilité acheteur : 92/100 (Vérifié).");
+    }
+</script>
+
+</body>
+</html>
